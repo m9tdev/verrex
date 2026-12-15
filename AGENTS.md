@@ -227,6 +227,26 @@ UI changes especially require the dev server pass — type checks
 catch contract regressions but not "the click handler didn't
 re-render."
 
+## Writing tests
+
+**No tautological tests.** Every test must be able to fail on a real
+bug: if you can't name a plausible change to the code under test that
+would turn it red, it doesn't belong in the suite. Banned:
+
+- Tests that assert a mock or stub returns what it was set up to return.
+- Tests that restate a constant or mirror the implementation line by
+  line (the expected value is computed the same way the code computes it).
+- Tests that check what the type checker already enforces (a value has
+  the type its declaration gives it). Type-level tests (`*.test-d.ts`)
+  that prove a _channel_ or inference result — something a regression
+  in the fold types could break — are behavior, not tautology.
+- Tests that only check code runs without throwing, with no assertion
+  on its behavior or output.
+
+Keep tests that cover real behavior even when they look simple; a
+one-line assertion on an edge case is fine. When removing a tautological
+test, make sure it isn't the only coverage of a behavior that matters.
+
 ## Releasing
 
 Two packages publish to npm (`@verrex/core`, `@verrex/ts-plugin`) via
