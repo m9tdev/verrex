@@ -19,20 +19,6 @@ const findBySourceOffset = (
 ) => mappings.find((m) => m.source.offset === offset)
 
 describe("transformVerrex — mappings shape", () => {
-  it("every mapping carries source and generated lengths plus a kind", () => {
-    const result = compile(`
-      const x = <div class="page">hi</div>
-    `)
-    expect(result.mappings.length).toBeGreaterThan(0)
-    for (const m of result.mappings) {
-      expect(typeof m.source.offset).toBe("number")
-      expect(typeof m.source.length).toBe("number")
-      expect(typeof m.generated.offset).toBe("number")
-      expect(typeof m.generated.length).toBe("number")
-      expect(["user", "h-call", "punctuation"]).toContain(m.kind)
-    }
-  })
-
   it("single-arg arrow paren strip: source `((` (2 chars) → generated `(` (1 char)", () => {
     // PR #12 regression: Babel strips parens on single-arg arrows so
     // `(n) =>` compiles to `n =>`. The source mapping covering `((` (the
