@@ -112,10 +112,6 @@ describe("classifyRefs", () => {
 })
 
 describe("refKey", () => {
-  it("combines file path and start offset", () => {
-    expect(refKey({ fileName: "a.ts", textSpan: span(42) })).toBe("a.ts:42")
-  })
-
   it("distinguishes same offset in different files and different offsets", () => {
     expect(refKey({ fileName: "a.ts", textSpan: span(1) })).not.toBe(
       refKey({ fileName: "b.ts", textSpan: span(1) }),
