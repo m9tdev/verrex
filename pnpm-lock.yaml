@@ -61,16 +61,16 @@ importers:
         specifier: ^1.5.5
         version: 1.5.5
       '@volar/kit':
-        specifier: ^2.4.28
+        specifier: ~2.4.28
         version: 2.4.28(typescript@6.0.3)
       '@volar/language-core':
-        specifier: ^2.4.28
+        specifier: ~2.4.28
         version: 2.4.28
       '@volar/language-service':
-        specifier: ^2.4.28
+        specifier: ~2.4.28
         version: 2.4.28
       '@volar/source-map':
-        specifier: ^2.4.28
+        specifier: ~2.4.28
         version: 2.4.28
       chokidar:
         specifier: ^5.0.0
